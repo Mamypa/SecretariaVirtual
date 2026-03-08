@@ -1,0 +1,46 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: MeuProjeto.Api/Dockerfile
+    container_name: meuprojeto-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=meuprojeto;Username=postgres;Password=postgres
+      Jwt__Issuer: MeuProjeto.Api
+      Jwt__Audience: MeuProjeto.Client
+      Jwt__Key: CHANGE_THIS_TO_A_LONG_SECURE_KEY
+      Jwt__ExpiryMinutes: 120
+    ports:
+      - "5098:8080"
+    depends_on:
+      - postgres
+    volumes:
+      - api_keys:/root/.aspnet/DataProtection-Keys
+
+  postgres:
+    image: postgres:16
+    container_name: meuprojeto-postgres
+    environment:
+      POSTGRES_DB: meuprojeto
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: meuprojeto-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+  api_keys:
