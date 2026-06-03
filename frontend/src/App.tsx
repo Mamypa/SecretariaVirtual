@@ -4,8 +4,8 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppLayout } from './layouts/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { ProductFormPage } from './pages/ProductFormPage';
+import { PacientesPage } from './pages/PacientesPage';
+import { ConsultasPage } from './pages/ConsultasPage';
 import './App.css';
 
 export default function App() {
@@ -23,9 +23,8 @@ export default function App() {
             }
           >
             <Route index element={<DashboardPage />} />
-            <Route path="products" element={<ProductsPage />} />
-            <Route path="products/new" element={<ProductFormPage />} />
-            <Route path="products/:id/edit" element={<ProductFormPage />} />
+            <Route path="pacientes" element={<PacientesPage />} />
+            <Route path="consultas" element={<ConsultasPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

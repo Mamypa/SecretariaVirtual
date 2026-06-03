@@ -5,6 +5,7 @@
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/MeuProjeto.Domain.AssemblyInfoInputs.cache
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/MeuProjeto.Domain.AssemblyInfo.cs
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/MeuProjeto.Domain.csproj.CoreCompileInputs.cache
+/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/MeuProjeto.Domain.sourcelink.json
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/MeuProjeto.Domain.dll
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/refint/MeuProjeto.Domain.dll
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/Release/net8.0/MeuProjeto.Domain.pdb

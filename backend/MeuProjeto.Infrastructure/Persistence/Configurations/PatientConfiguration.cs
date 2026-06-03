@@ -8,32 +8,37 @@ public class PatientConfiguration : IEntityTypeConfiguration<Patient>
 {
     public void Configure(EntityTypeBuilder<Patient> builder)
     {
-        builder.ToTable("Patients");
+        builder.ToTable("Pacientes");
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.FullName)
-            .HasMaxLength(200)
+        builder.Property(x => x.Nome)
+            .HasMaxLength(150)
             .IsRequired();
 
-        builder.Property(x => x.Phone)
+        builder.Property(x => x.Cpf)
+            .HasMaxLength(14);
+
+        builder.Property(x => x.DataNascimento)
+            .HasColumnType("date");
+
+        builder.Property(x => x.Telefone)
             .HasMaxLength(20)
             .IsRequired();
 
         builder.Property(x => x.Email)
-            .HasMaxLength(200);
+            .HasMaxLength(150);
 
-        builder.Property(x => x.Notes)
-            .HasMaxLength(1000);
+        builder.Property(x => x.Observacoes)
+            .HasColumnType("text");
 
-        builder.HasIndex(x => x.Phone)
+        builder.Property(x => x.Ativo)
+            .HasDefaultValue(true);
+
+        builder.HasIndex(x => x.Cpf)
             .IsUnique();
 
-        builder.HasMany(x => x.Appointments)
-            .WithOne(x => x.Patient)
-            .HasForeignKey(x => x.PatientId);
-
-        builder.HasMany(x => x.RecurringAppointments)
-            .WithOne(x => x.Patient)
-            .HasForeignKey(x => x.PatientId);
+        builder.HasMany(x => x.Agendamentos)
+            .WithOne(x => x.Paciente)
+            .HasForeignKey(x => x.PacienteId);
     }
 }

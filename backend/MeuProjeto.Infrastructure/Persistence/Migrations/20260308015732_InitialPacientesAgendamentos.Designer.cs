@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MeuProjeto.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260127133023_InitialMedicalScheduler")]
-    partial class InitialMedicalScheduler
+    [Migration("20260308015732_InitialPacientesAgendamentos")]
+    partial class InitialPacientesAgendamentos
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,151 +25,81 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.Appointment", b =>
+            modelBuilder.Entity("MeuProjeto.Domain.Entities.Agendamento", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("CancellationReason")
-                        .HasMaxLength(500)
-                        .HasColumnType("character varying(500)");
+                    b.Property<bool>("Ativo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
 
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("EndsAtUtc")
-                        .HasColumnType("timestamptz");
+                    b.Property<DateOnly?>("DataFim")
+                        .HasColumnType("date");
 
-                    b.Property<bool>("IsException")
-                        .HasColumnType("boolean");
+                    b.Property<DateOnly>("DataInicio")
+                        .HasColumnType("date");
 
-                    b.Property<string>("Notes")
+                    b.Property<byte>("DiaSemana")
+                        .HasColumnType("smallint");
+
+                    b.Property<TimeOnly>("HoraFim")
+                        .HasColumnType("time");
+
+                    b.Property<TimeOnly>("HoraInicio")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Observacoes")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
-                    b.Property<DateOnly>("OccurrenceDate")
-                        .HasColumnType("date");
-
-                    b.Property<Guid>("PatientId")
+                    b.Property<Guid>("PacienteId")
                         .HasColumnType("uuid");
-
-                    b.Property<Guid?>("RecurringAppointmentId")
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("StartsAtUtc")
-                        .HasColumnType("timestamptz");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("UpdatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PatientId");
+                    b.HasIndex("PacienteId", "DiaSemana", "HoraInicio");
 
-                    b.HasIndex("StartsAtUtc");
-
-                    b.HasIndex("RecurringAppointmentId", "OccurrenceDate")
-                        .IsUnique();
-
-                    b.HasIndex("Status", "StartsAtUtc");
-
-                    b.ToTable("Appointments", null, t =>
+                    b.ToTable("Agendamentos", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Appointments_EndsAfterStart", "\"EndsAtUtc\" > \"StartsAtUtc\"");
+                            t.HasCheckConstraint("CK_Agendamentos_DiaSemana", "\"DiaSemana\" BETWEEN 1 AND 7");
+
+                            t.HasCheckConstraint("CK_Agendamentos_HoraFimDepoisHoraInicio", "\"HoraFim\" > \"HoraInicio\"");
                         });
 
                     b.HasData(
                         new
                         {
-                            Id = new Guid("cccc0000-0000-0000-0000-000000000001"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(5007),
-                            EndsAtUtc = new DateTime(2025, 1, 28, 14, 30, 0, 0, DateTimeKind.Utc),
-                            IsException = false,
-                            Notes = "Confirmado pelo WhatsApp.",
-                            OccurrenceDate = new DateOnly(2025, 1, 28),
-                            PatientId = new Guid("aaaa0000-0000-0000-0000-000000000001"),
-                            RecurringAppointmentId = new Guid("bbbb0000-0000-0000-0000-000000000001"),
-                            StartsAtUtc = new DateTime(2025, 1, 28, 14, 0, 0, 0, DateTimeKind.Utc),
-                            Status = 2
+                            Id = new Guid("bbbb0000-0000-0000-0000-000000000001"),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8446),
+                            DataInicio = new DateOnly(2025, 1, 1),
+                            DiaSemana = (byte)2,
+                            HoraFim = new TimeOnly(14, 30, 0),
+                            HoraInicio = new TimeOnly(14, 0, 0),
+                            Observacoes = "Fisioterapia semanal.",
+                            PacienteId = new Guid("aaaa0000-0000-0000-0000-000000000001")
                         },
                         new
                         {
-                            Id = new Guid("cccc0000-0000-0000-0000-000000000002"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(5065),
-                            EndsAtUtc = new DateTime(2025, 1, 27, 10, 30, 0, 0, DateTimeKind.Utc),
-                            IsException = false,
-                            Notes = "Primeira consulta.",
-                            OccurrenceDate = new DateOnly(2025, 1, 27),
-                            PatientId = new Guid("aaaa0000-0000-0000-0000-000000000003"),
-                            StartsAtUtc = new DateTime(2025, 1, 27, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Status = 1
-                        },
-                        new
-                        {
-                            Id = new Guid("cccc0000-0000-0000-0000-000000000003"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(5084),
-                            EndsAtUtc = new DateTime(2025, 1, 29, 16, 30, 0, 0, DateTimeKind.Utc),
-                            IsException = false,
-                            Notes = "Consulta de retorno.",
-                            OccurrenceDate = new DateOnly(2025, 1, 29),
-                            PatientId = new Guid("aaaa0000-0000-0000-0000-000000000004"),
-                            StartsAtUtc = new DateTime(2025, 1, 29, 16, 0, 0, 0, DateTimeKind.Utc),
-                            Status = 1
+                            Id = new Guid("bbbb0000-0000-0000-0000-000000000002"),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8479),
+                            DataInicio = new DateOnly(2025, 1, 1),
+                            DiaSemana = (byte)4,
+                            HoraFim = new TimeOnly(10, 15, 0),
+                            HoraInicio = new TimeOnly(9, 30, 0),
+                            Observacoes = "Psicoterapia.",
+                            PacienteId = new Guid("aaaa0000-0000-0000-0000-000000000002")
                         });
-                });
-
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.Notification", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("AppointmentId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("Attempts")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Channel")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime>("CreatedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("LastError")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<string>("PayloadJson")
-                        .HasColumnType("jsonb");
-
-                    b.Property<string>("ProviderMessageId")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
-                    b.Property<DateTime>("ScheduledAtUtc")
-                        .HasColumnType("timestamptz");
-
-                    b.Property<DateTime?>("SentAtUtc")
-                        .HasColumnType("timestamptz");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer");
-
-                    b.Property<DateTime?>("UpdatedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AppointmentId");
-
-                    b.HasIndex("Status", "ScheduledAtUtc");
-
-                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("MeuProjeto.Domain.Entities.Patient", b =>
@@ -178,23 +108,34 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("Ativo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Cpf")
+                        .HasMaxLength(14)
+                        .HasColumnType("character varying(14)");
+
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateOnly?>("DataNascimento")
+                        .HasColumnType("date");
+
                     b.Property<string>("Email")
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
-                    b.Property<string>("FullName")
+                    b.Property<string>("Nome")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
 
-                    b.Property<string>("Notes")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
+                    b.Property<string>("Observacoes")
+                        .HasColumnType("text");
 
-                    b.Property<string>("Phone")
+                    b.Property<string>("Telefone")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
@@ -204,93 +145,58 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Phone")
+                    b.HasIndex("Cpf")
                         .IsUnique();
 
-                    b.ToTable("Patients", (string)null);
+                    b.ToTable("Pacientes", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = new Guid("aaaa0000-0000-0000-0000-000000000001"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4548),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8280),
                             Email = "victor.almeida@email.com",
-                            FullName = "Victor Almeida",
-                            Notes = "Retorno trimestral.",
-                            Phone = "+5511999990001"
+                            Nome = "Victor Almeida",
+                            Observacoes = "Retorno trimestral.",
+                            Telefone = "+5511999990001"
                         },
                         new
                         {
                             Id = new Guid("aaaa0000-0000-0000-0000-000000000002"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4573),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8303),
                             Email = "mariana.souza@email.com",
-                            FullName = "Mariana Souza",
-                            Notes = "Prefere manhã.",
-                            Phone = "+5511999990002"
+                            Nome = "Mariana Souza",
+                            Observacoes = "Prefere manhã.",
+                            Telefone = "+5511999990002"
                         },
                         new
                         {
                             Id = new Guid("aaaa0000-0000-0000-0000-000000000003"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4591),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8316),
                             Email = "gabriel.lima@email.com",
-                            FullName = "Gabriel Lima",
-                            Phone = "+5511999990003"
+                            Nome = "Gabriel Lima",
+                            Telefone = "+5511999990003"
                         },
                         new
                         {
                             Id = new Guid("aaaa0000-0000-0000-0000-000000000004"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4606),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8330),
                             Email = "ana.costa@email.com",
-                            FullName = "Ana Beatriz Costa",
-                            Phone = "+5511999990004"
+                            Nome = "Ana Beatriz Costa",
+                            Telefone = "+5511999990004"
                         },
                         new
                         {
                             Id = new Guid("aaaa0000-0000-0000-0000-000000000005"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4622),
+                            Ativo = true,
+                            CreatedAtUtc = new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8344),
                             Email = "felipe.rocha@email.com",
-                            FullName = "Felipe Rocha",
-                            Phone = "+5511999990005"
-                        },
-                        new
-                        {
-                            Id = new Guid("aaaa0000-0000-0000-0000-000000000006"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4637),
-                            Email = "juliana.ferreira@email.com",
-                            FullName = "Juliana Ferreira",
-                            Phone = "+5511999990006"
-                        },
-                        new
-                        {
-                            Id = new Guid("aaaa0000-0000-0000-0000-000000000007"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4653),
-                            Email = "rafael.gomes@email.com",
-                            FullName = "Rafael Gomes",
-                            Phone = "+5511999990007"
-                        },
-                        new
-                        {
-                            Id = new Guid("aaaa0000-0000-0000-0000-000000000008"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4675),
-                            Email = "isabela.martins@email.com",
-                            FullName = "Isabela Martins",
-                            Phone = "+5511999990008"
-                        },
-                        new
-                        {
-                            Id = new Guid("aaaa0000-0000-0000-0000-000000000009"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4690),
-                            Email = "pedro.henrique@email.com",
-                            FullName = "Pedro Henrique",
-                            Phone = "+5511999990009"
-                        },
-                        new
-                        {
-                            Id = new Guid("aaaa0000-0000-0000-0000-000000000010"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4706),
-                            Email = "camila.nunes@email.com",
-                            FullName = "Camila Nunes",
-                            Phone = "+5511999990010"
+                            Nome = "Felipe Rocha",
+                            Telefone = "+5511999990005"
                         });
                 });
 
@@ -324,70 +230,6 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Products", (string)null);
-                });
-
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.RecurringAppointment", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<int>("DayOfWeek")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("DurationMinutes")
-                        .HasColumnType("integer");
-
-                    b.Property<bool>("IsActive")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("boolean")
-                        .HasDefaultValue(true);
-
-                    b.Property<string>("Notes")
-                        .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)");
-
-                    b.Property<Guid>("PatientId")
-                        .HasColumnType("uuid");
-
-                    b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time");
-
-                    b.Property<DateTime?>("UpdatedAtUtc")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PatientId", "DayOfWeek", "StartTime");
-
-                    b.ToTable("RecurringAppointments", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("bbbb0000-0000-0000-0000-000000000001"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4889),
-                            DayOfWeek = 2,
-                            DurationMinutes = 30,
-                            IsActive = true,
-                            Notes = "Fisioterapia semanal.",
-                            PatientId = new Guid("aaaa0000-0000-0000-0000-000000000001"),
-                            StartTime = new TimeOnly(14, 0, 0)
-                        },
-                        new
-                        {
-                            Id = new Guid("bbbb0000-0000-0000-0000-000000000002"),
-                            CreatedAtUtc = new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4913),
-                            DayOfWeek = 4,
-                            DurationMinutes = 45,
-                            IsActive = true,
-                            Notes = "Psicoterapia.",
-                            PatientId = new Guid("aaaa0000-0000-0000-0000-000000000002"),
-                            StartTime = new TimeOnly(9, 30, 0)
-                        });
                 });
 
             modelBuilder.Entity("MeuProjeto.Domain.Entities.TimeOff", b =>
@@ -497,14 +339,14 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "33279ceb-6efc-4848-84e5-3c8ee4b8d1b6",
+                            ConcurrencyStamp = "bdd2507e-cb33-42d7-ad62-b345c60278af",
                             Email = "admin@admin.com",
                             EmailConfirmed = true,
                             FullName = "Admin",
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@ADMIN.COM",
                             NormalizedUserName = "ADMIN@ADMIN.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKwVLBMa6vUiJ1LTRrhE0Y9goZHx8+mvcehCpIjQ2uHpIvFisZzgPEHfcGxPJRgAdw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEL+msncLTjpTOURNGBSKUuNF2hzTRJVDlk583gzewph+gg/EuSPQn6G/LaAfOaXiBA==",
                             PhoneNumberConfirmed = false,
                             TwoFactorEnabled = false,
                             UserName = "admin@admin.com"
@@ -662,43 +504,15 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.Appointment", b =>
+            modelBuilder.Entity("MeuProjeto.Domain.Entities.Agendamento", b =>
                 {
-                    b.HasOne("MeuProjeto.Domain.Entities.Patient", "Patient")
-                        .WithMany("Appointments")
-                        .HasForeignKey("PatientId")
+                    b.HasOne("MeuProjeto.Domain.Entities.Patient", "Paciente")
+                        .WithMany("Agendamentos")
+                        .HasForeignKey("PacienteId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MeuProjeto.Domain.Entities.RecurringAppointment", "RecurringAppointment")
-                        .WithMany("Appointments")
-                        .HasForeignKey("RecurringAppointmentId");
-
-                    b.Navigation("Patient");
-
-                    b.Navigation("RecurringAppointment");
-                });
-
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.Notification", b =>
-                {
-                    b.HasOne("MeuProjeto.Domain.Entities.Appointment", "Appointment")
-                        .WithMany("Notifications")
-                        .HasForeignKey("AppointmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Appointment");
-                });
-
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.RecurringAppointment", b =>
-                {
-                    b.HasOne("MeuProjeto.Domain.Entities.Patient", "Patient")
-                        .WithMany("RecurringAppointments")
-                        .HasForeignKey("PatientId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Patient");
+                    b.Navigation("Paciente");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -752,21 +566,9 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.Appointment", b =>
-                {
-                    b.Navigation("Notifications");
-                });
-
             modelBuilder.Entity("MeuProjeto.Domain.Entities.Patient", b =>
                 {
-                    b.Navigation("Appointments");
-
-                    b.Navigation("RecurringAppointments");
-                });
-
-            modelBuilder.Entity("MeuProjeto.Domain.Entities.RecurringAppointment", b =>
-                {
-                    b.Navigation("Appointments");
+                    b.Navigation("Agendamentos");
                 });
 #pragma warning restore 612, 618
         }

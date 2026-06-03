@@ -26,7 +26,7 @@ frontend/
 ```
 dotnet run --project backend/MeuProjeto.Api
 ```
-A API sobe por padrão em `http://localhost:5098` (ver `launchSettings.json`).
+A API sobe por padrão em `http://localhost:5098` (ver `backend/MeuProjeto.Api/Properties/launchSettings.json`).
 
 ### Migrations
 ```
@@ -40,8 +40,8 @@ dotnet ef database update \
   -s backend/MeuProjeto.Api
 ```
 
-### Auth inicial
-- Admin padrão: `admin@local` / `Admin@123`
+### Auth inicial (seed)
+- Admin padrão: `admin@admin.com` / `Admin@123`
 - Roles: `Admin`, `User`
 
 ## Frontend (React + Vite)
@@ -70,6 +70,11 @@ Serviços:
 - Swagger: `http://localhost:5098/swagger`
 - PostgreSQL: `localhost:5432`
 - pgAdmin: `http://localhost:5050` (login: `admin@local` / `admin`)
+
+## Configuração de JWT e banco
+- A chave JWT vem de `Jwt__Key` (env) ou `Jwt:Key` em `appsettings.json`.
+- Para desenvolvimento local, o valor padrão ainda é um placeholder. Troque por uma chave longa e segura antes de produção.
+- Connection string padrão está em `backend/MeuProjeto.Api/appsettings.json` e é sobrescrita no `docker-compose.yml`.
 
 ## Camadas (Clean Architecture)
 - **Domain**: entidades e regras puras do negócio (sem dependências externas).

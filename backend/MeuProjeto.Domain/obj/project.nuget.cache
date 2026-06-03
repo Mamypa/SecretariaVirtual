@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "323oHbVn1JNcd9jI82R5dl/h1U4WOTkeO+Qsbf0dHZq+lYXfbtghldA6wgGXYQCXB+V6rgdUy2odpNxS7kYRug==",
+  "dgSpecHash": "A6xLCvzfSFM=",
   "success": true,
-  "projectFilePath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/MeuProjeto.Domain.csproj",
+  "projectFilePath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Domain\\MeuProjeto.Domain.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

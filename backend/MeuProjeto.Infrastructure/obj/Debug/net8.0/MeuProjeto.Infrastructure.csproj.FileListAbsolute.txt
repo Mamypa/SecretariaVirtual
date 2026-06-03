@@ -11,6 +11,7 @@
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/MeuProjeto.Infrastructure.AssemblyInfoInputs.cache
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/MeuProjeto.Infrastructure.AssemblyInfo.cs
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/MeuProjeto.Infrastructure.csproj.CoreCompileInputs.cache
+/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/MeuProjeto.Infrastructure.sourcelink.json
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/MeuProjeto.Infrastructure.csproj.CopyComplete
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/MeuProjeto.Infrastructure.dll
 /mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/obj/Debug/net8.0/refint/MeuProjeto.Infrastructure.dll

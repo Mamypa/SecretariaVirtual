@@ -1,0 +1,19 @@
+# Root ignores
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/.vscode/
+
+# Node
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# Logs
+**/logs/
+**/*.log
+
+# OS
+.DS_Store
+Thumbs.db

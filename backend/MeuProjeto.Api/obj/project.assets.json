@@ -4338,19 +4338,19 @@
     ]
   },
   "packageFolders": {
-    "/root/.nuget/packages/": {}
+    "C:\\Users\\victo\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Api/MeuProjeto.Api.csproj",
+      "projectUniqueName": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Api\\MeuProjeto.Api.csproj",
       "projectName": "MeuProjeto.Api",
-      "projectPath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Api/MeuProjeto.Api.csproj",
-      "packagesPath": "/root/.nuget/packages/",
-      "outputPath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Api/obj/",
+      "projectPath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Api\\MeuProjeto.Api.csproj",
+      "packagesPath": "C:\\Users\\victo\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/root/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\victo\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
@@ -4362,11 +4362,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Application/MeuProjeto.Application.csproj": {
-              "projectPath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Application/MeuProjeto.Application.csproj"
+            "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Application\\MeuProjeto.Application.csproj": {
+              "projectPath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Application\\MeuProjeto.Application.csproj"
             },
-            "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/MeuProjeto.Infrastructure.csproj": {
-              "projectPath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Infrastructure/MeuProjeto.Infrastructure.csproj"
+            "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Infrastructure\\MeuProjeto.Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Infrastructure\\MeuProjeto.Infrastructure.csproj"
             }
           }
         }
@@ -4375,6 +4375,11 @@
         "warnAsError": [
           "NU1605"
         ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
       }
     },
     "frameworks": {
@@ -4443,7 +4448,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.122/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.416/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

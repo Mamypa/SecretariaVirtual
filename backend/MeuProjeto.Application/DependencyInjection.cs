@@ -13,6 +13,8 @@ public static class DependencyInjection
         services.AddAutoMapper(typeof(DependencyInjection).Assembly);
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IPacienteService, PacienteService>();
+        services.AddScoped<IAgendamentoService, AgendamentoService>();
         return services;
     }
 }

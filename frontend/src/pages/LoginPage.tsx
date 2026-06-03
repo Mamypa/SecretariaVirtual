@@ -22,9 +22,8 @@ export function LoginPage() {
 
   return (
     <div className="auth-page">
-      <form className="card" onSubmit={handleSubmit}>
+      <form className="login-card" onSubmit={handleSubmit}>
         <h1>Entrar</h1>
-        <p className="muted">Use admin@local / Admin@123</p>
         <label>
           Email
           <input value={email} onChange={(e) => setEmail(e.target.value)} />

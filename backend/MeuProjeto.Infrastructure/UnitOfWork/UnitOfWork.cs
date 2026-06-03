@@ -8,6 +8,8 @@ public class AppUnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _context;
     private IProductRepository? _productRepository;
+    private IPacienteRepository? _pacienteRepository;
+    private IAgendamentoRepository? _agendamentoRepository;
 
     public AppUnitOfWork(AppDbContext context)
     {
@@ -15,6 +17,8 @@ public class AppUnitOfWork : IUnitOfWork
     }
 
     public IProductRepository Products => _productRepository ??= new ProductRepository(_context);
+    public IPacienteRepository Pacientes => _pacienteRepository ??= new PacienteRepository(_context);
+    public IAgendamentoRepository Agendamentos => _agendamentoRepository ??= new AgendamentoRepository(_context);
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

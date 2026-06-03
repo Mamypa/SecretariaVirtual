@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/MeuProjeto.Domain.csproj": {}
+    "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Domain\\MeuProjeto.Domain.csproj": {}
   },
   "projects": {
-    "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/MeuProjeto.Domain.csproj": {
+    "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Domain\\MeuProjeto.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/MeuProjeto.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Domain\\MeuProjeto.Domain.csproj",
         "projectName": "MeuProjeto.Domain",
-        "projectPath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/MeuProjeto.Domain.csproj",
-        "packagesPath": "/root/.nuget/packages/",
-        "outputPath": "/mnt/c/Users/victo/OneDrive/Desktop/TCC/MeuProjeto/backend/MeuProjeto.Domain/obj/",
+        "projectPath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Domain\\MeuProjeto.Domain.csproj",
+        "packagesPath": "C:\\Users\\victo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\victo\\OneDrive\\Desktop\\TCC\\MeuProjeto\\backend\\MeuProjeto.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/root/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\victo\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -32,6 +32,11 @@
           "warnAsError": [
             "NU1605"
           ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
         }
       },
       "frameworks": {
@@ -53,7 +58,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.122/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.416/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

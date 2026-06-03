@@ -12,7 +12,8 @@ export function AppLayout() {
           <NavLink to="/" end>
             Dashboard
           </NavLink>
-          <NavLink to="/products">Produtos</NavLink>
+          <NavLink to="/pacientes">Pacientes</NavLink>
+          <NavLink to="/consultas">Consultas</NavLink>
         </nav>
       </aside>
       <div className="main-area">

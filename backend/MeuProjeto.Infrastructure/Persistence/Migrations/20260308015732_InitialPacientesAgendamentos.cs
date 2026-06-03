@@ -9,7 +9,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MeuProjeto.Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMedicalScheduler : Migration
+    public partial class InitialPacientesAgendamentos : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -55,20 +55,23 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Patients",
+                name: "Pacientes",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    FullName = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: false),
-                    Phone = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
-                    Email = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: true),
-                    Notes = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
+                    Nome = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: false),
+                    Cpf = table.Column<string>(type: "character varying(14)", maxLength: 14, nullable: true),
+                    DataNascimento = table.Column<DateOnly>(type: "date", nullable: true),
+                    Telefone = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
+                    Email = table.Column<string>(type: "character varying(150)", maxLength: 150, nullable: true),
+                    Observacoes = table.Column<string>(type: "text", nullable: true),
+                    Ativo = table.Column<bool>(type: "boolean", nullable: false, defaultValue: true),
                     CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Patients", x => x.Id);
+                    table.PrimaryKey("PK_Pacientes", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -213,88 +216,30 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "RecurringAppointments",
+                name: "Agendamentos",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    PatientId = table.Column<Guid>(type: "uuid", nullable: false),
-                    DayOfWeek = table.Column<int>(type: "integer", nullable: false),
-                    StartTime = table.Column<TimeOnly>(type: "time", nullable: false),
-                    DurationMinutes = table.Column<int>(type: "integer", nullable: false),
-                    IsActive = table.Column<bool>(type: "boolean", nullable: false, defaultValue: true),
-                    Notes = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
+                    PacienteId = table.Column<Guid>(type: "uuid", nullable: false),
+                    DiaSemana = table.Column<byte>(type: "smallint", nullable: false),
+                    HoraInicio = table.Column<TimeOnly>(type: "time", nullable: false),
+                    HoraFim = table.Column<TimeOnly>(type: "time", nullable: false),
+                    DataInicio = table.Column<DateOnly>(type: "date", nullable: false),
+                    DataFim = table.Column<DateOnly>(type: "date", nullable: true),
+                    Ativo = table.Column<bool>(type: "boolean", nullable: false, defaultValue: true),
+                    Observacoes = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
                     CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_RecurringAppointments", x => x.Id);
+                    table.PrimaryKey("PK_Agendamentos", x => x.Id);
+                    table.CheckConstraint("CK_Agendamentos_DiaSemana", "\"DiaSemana\" BETWEEN 1 AND 7");
+                    table.CheckConstraint("CK_Agendamentos_HoraFimDepoisHoraInicio", "\"HoraFim\" > \"HoraInicio\"");
                     table.ForeignKey(
-                        name: "FK_RecurringAppointments_Patients_PatientId",
-                        column: x => x.PatientId,
-                        principalTable: "Patients",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Appointments",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    PatientId = table.Column<Guid>(type: "uuid", nullable: false),
-                    RecurringAppointmentId = table.Column<Guid>(type: "uuid", nullable: true),
-                    OccurrenceDate = table.Column<DateOnly>(type: "date", nullable: false),
-                    StartsAtUtc = table.Column<DateTime>(type: "timestamptz", nullable: false),
-                    EndsAtUtc = table.Column<DateTime>(type: "timestamptz", nullable: false),
-                    Status = table.Column<int>(type: "integer", nullable: false),
-                    IsException = table.Column<bool>(type: "boolean", nullable: false),
-                    CancellationReason = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: true),
-                    Notes = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
-                    CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    UpdatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Appointments", x => x.Id);
-                    table.CheckConstraint("CK_Appointments_EndsAfterStart", "\"EndsAtUtc\" > \"StartsAtUtc\"");
-                    table.ForeignKey(
-                        name: "FK_Appointments_Patients_PatientId",
-                        column: x => x.PatientId,
-                        principalTable: "Patients",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Appointments_RecurringAppointments_RecurringAppointmentId",
-                        column: x => x.RecurringAppointmentId,
-                        principalTable: "RecurringAppointments",
-                        principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Notifications",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    AppointmentId = table.Column<Guid>(type: "uuid", nullable: false),
-                    Channel = table.Column<int>(type: "integer", nullable: false),
-                    Status = table.Column<int>(type: "integer", nullable: false),
-                    ScheduledAtUtc = table.Column<DateTime>(type: "timestamptz", nullable: false),
-                    SentAtUtc = table.Column<DateTime>(type: "timestamptz", nullable: true),
-                    Attempts = table.Column<int>(type: "integer", nullable: false),
-                    ProviderMessageId = table.Column<string>(type: "character varying(200)", maxLength: 200, nullable: true),
-                    LastError = table.Column<string>(type: "character varying(1000)", maxLength: 1000, nullable: true),
-                    PayloadJson = table.Column<string>(type: "jsonb", nullable: true),
-                    CreatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    UpdatedAtUtc = table.Column<DateTime>(type: "timestamp with time zone", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Notifications", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Notifications_Appointments_AppointmentId",
-                        column: x => x.AppointmentId,
-                        principalTable: "Appointments",
+                        name: "FK_Agendamentos_Pacientes_PacienteId",
+                        column: x => x.PacienteId,
+                        principalTable: "Pacientes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -311,32 +256,27 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { new Guid("11111111-1111-1111-1111-111111111111"), 0, "33279ceb-6efc-4848-84e5-3c8ee4b8d1b6", "admin@admin.com", true, "Admin", false, null, "ADMIN@ADMIN.COM", "ADMIN@ADMIN.COM", "AQAAAAIAAYagAAAAEKwVLBMa6vUiJ1LTRrhE0Y9goZHx8+mvcehCpIjQ2uHpIvFisZzgPEHfcGxPJRgAdw==", null, false, null, false, "admin@admin.com" });
+                values: new object[] { new Guid("11111111-1111-1111-1111-111111111111"), 0, "bdd2507e-cb33-42d7-ad62-b345c60278af", "admin@admin.com", true, "Admin", false, null, "ADMIN@ADMIN.COM", "ADMIN@ADMIN.COM", "AQAAAAIAAYagAAAAEL+msncLTjpTOURNGBSKUuNF2hzTRJVDlk583gzewph+gg/EuSPQn6G/LaAfOaXiBA==", null, false, null, false, "admin@admin.com" });
 
             migrationBuilder.InsertData(
-                table: "Patients",
-                columns: new[] { "Id", "CreatedAtUtc", "Email", "FullName", "Notes", "Phone", "UpdatedAtUtc" },
+                table: "Pacientes",
+                columns: new[] { "Id", "Ativo", "Cpf", "CreatedAtUtc", "DataNascimento", "Email", "Nome", "Observacoes", "Telefone", "UpdatedAtUtc" },
                 values: new object[,]
                 {
-                    { new Guid("aaaa0000-0000-0000-0000-000000000001"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4548), "victor.almeida@email.com", "Victor Almeida", "Retorno trimestral.", "+5511999990001", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000002"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4573), "mariana.souza@email.com", "Mariana Souza", "Prefere manhã.", "+5511999990002", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000003"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4591), "gabriel.lima@email.com", "Gabriel Lima", null, "+5511999990003", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000004"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4606), "ana.costa@email.com", "Ana Beatriz Costa", null, "+5511999990004", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000005"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4622), "felipe.rocha@email.com", "Felipe Rocha", null, "+5511999990005", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000006"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4637), "juliana.ferreira@email.com", "Juliana Ferreira", null, "+5511999990006", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000007"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4653), "rafael.gomes@email.com", "Rafael Gomes", null, "+5511999990007", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000008"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4675), "isabela.martins@email.com", "Isabela Martins", null, "+5511999990008", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000009"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4690), "pedro.henrique@email.com", "Pedro Henrique", null, "+5511999990009", null },
-                    { new Guid("aaaa0000-0000-0000-0000-000000000010"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4706), "camila.nunes@email.com", "Camila Nunes", null, "+5511999990010", null }
+                    { new Guid("aaaa0000-0000-0000-0000-000000000001"), true, null, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8280), null, "victor.almeida@email.com", "Victor Almeida", "Retorno trimestral.", "+5511999990001", null },
+                    { new Guid("aaaa0000-0000-0000-0000-000000000002"), true, null, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8303), null, "mariana.souza@email.com", "Mariana Souza", "Prefere manhã.", "+5511999990002", null },
+                    { new Guid("aaaa0000-0000-0000-0000-000000000003"), true, null, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8316), null, "gabriel.lima@email.com", "Gabriel Lima", null, "+5511999990003", null },
+                    { new Guid("aaaa0000-0000-0000-0000-000000000004"), true, null, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8330), null, "ana.costa@email.com", "Ana Beatriz Costa", null, "+5511999990004", null },
+                    { new Guid("aaaa0000-0000-0000-0000-000000000005"), true, null, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8344), null, "felipe.rocha@email.com", "Felipe Rocha", null, "+5511999990005", null }
                 });
 
             migrationBuilder.InsertData(
-                table: "Appointments",
-                columns: new[] { "Id", "CancellationReason", "CreatedAtUtc", "EndsAtUtc", "IsException", "Notes", "OccurrenceDate", "PatientId", "RecurringAppointmentId", "StartsAtUtc", "Status", "UpdatedAtUtc" },
+                table: "Agendamentos",
+                columns: new[] { "Id", "Ativo", "CreatedAtUtc", "DataFim", "DataInicio", "DiaSemana", "HoraFim", "HoraInicio", "Observacoes", "PacienteId", "UpdatedAtUtc" },
                 values: new object[,]
                 {
-                    { new Guid("cccc0000-0000-0000-0000-000000000002"), null, new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(5065), new DateTime(2025, 1, 27, 10, 30, 0, 0, DateTimeKind.Utc), false, "Primeira consulta.", new DateOnly(2025, 1, 27), new Guid("aaaa0000-0000-0000-0000-000000000003"), null, new DateTime(2025, 1, 27, 10, 0, 0, 0, DateTimeKind.Utc), 1, null },
-                    { new Guid("cccc0000-0000-0000-0000-000000000003"), null, new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(5084), new DateTime(2025, 1, 29, 16, 30, 0, 0, DateTimeKind.Utc), false, "Consulta de retorno.", new DateOnly(2025, 1, 29), new Guid("aaaa0000-0000-0000-0000-000000000004"), null, new DateTime(2025, 1, 29, 16, 0, 0, 0, DateTimeKind.Utc), 1, null }
+                    { new Guid("bbbb0000-0000-0000-0000-000000000001"), true, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8446), null, new DateOnly(2025, 1, 1), (byte)2, new TimeOnly(14, 30, 0), new TimeOnly(14, 0, 0), "Fisioterapia semanal.", new Guid("aaaa0000-0000-0000-0000-000000000001"), null },
+                    { new Guid("bbbb0000-0000-0000-0000-000000000002"), true, new DateTime(2026, 3, 8, 1, 57, 31, 66, DateTimeKind.Utc).AddTicks(8479), null, new DateOnly(2025, 1, 1), (byte)4, new TimeOnly(10, 15, 0), new TimeOnly(9, 30, 0), "Psicoterapia.", new Guid("aaaa0000-0000-0000-0000-000000000002"), null }
                 });
 
             migrationBuilder.InsertData(
@@ -344,40 +284,10 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                 columns: new[] { "RoleId", "UserId" },
                 values: new object[] { new Guid("22222222-2222-2222-2222-222222222222"), new Guid("11111111-1111-1111-1111-111111111111") });
 
-            migrationBuilder.InsertData(
-                table: "RecurringAppointments",
-                columns: new[] { "Id", "CreatedAtUtc", "DayOfWeek", "DurationMinutes", "IsActive", "Notes", "PatientId", "StartTime", "UpdatedAtUtc" },
-                values: new object[,]
-                {
-                    { new Guid("bbbb0000-0000-0000-0000-000000000001"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4889), 2, 30, true, "Fisioterapia semanal.", new Guid("aaaa0000-0000-0000-0000-000000000001"), new TimeOnly(14, 0, 0), null },
-                    { new Guid("bbbb0000-0000-0000-0000-000000000002"), new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(4913), 4, 45, true, "Psicoterapia.", new Guid("aaaa0000-0000-0000-0000-000000000002"), new TimeOnly(9, 30, 0), null }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Appointments",
-                columns: new[] { "Id", "CancellationReason", "CreatedAtUtc", "EndsAtUtc", "IsException", "Notes", "OccurrenceDate", "PatientId", "RecurringAppointmentId", "StartsAtUtc", "Status", "UpdatedAtUtc" },
-                values: new object[] { new Guid("cccc0000-0000-0000-0000-000000000001"), null, new DateTime(2026, 1, 27, 13, 30, 22, 636, DateTimeKind.Utc).AddTicks(5007), new DateTime(2025, 1, 28, 14, 30, 0, 0, DateTimeKind.Utc), false, "Confirmado pelo WhatsApp.", new DateOnly(2025, 1, 28), new Guid("aaaa0000-0000-0000-0000-000000000001"), new Guid("bbbb0000-0000-0000-0000-000000000001"), new DateTime(2025, 1, 28, 14, 0, 0, 0, DateTimeKind.Utc), 2, null });
-
             migrationBuilder.CreateIndex(
-                name: "IX_Appointments_PatientId",
-                table: "Appointments",
-                column: "PatientId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Appointments_RecurringAppointmentId_OccurrenceDate",
-                table: "Appointments",
-                columns: new[] { "RecurringAppointmentId", "OccurrenceDate" },
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Appointments_StartsAtUtc",
-                table: "Appointments",
-                column: "StartsAtUtc");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Appointments_Status_StartsAtUtc",
-                table: "Appointments",
-                columns: new[] { "Status", "StartsAtUtc" });
+                name: "IX_Agendamentos_PacienteId_DiaSemana_HoraInicio",
+                table: "Agendamentos",
+                columns: new[] { "PacienteId", "DiaSemana", "HoraInicio" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -417,25 +327,10 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Notifications_AppointmentId",
-                table: "Notifications",
-                column: "AppointmentId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Notifications_Status_ScheduledAtUtc",
-                table: "Notifications",
-                columns: new[] { "Status", "ScheduledAtUtc" });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Patients_Phone",
-                table: "Patients",
-                column: "Phone",
+                name: "IX_Pacientes_Cpf",
+                table: "Pacientes",
+                column: "Cpf",
                 unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_RecurringAppointments_PatientId_DayOfWeek_StartTime",
-                table: "RecurringAppointments",
-                columns: new[] { "PatientId", "DayOfWeek", "StartTime" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_TimeOffs_StartsAtUtc",
@@ -446,6 +341,9 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Agendamentos");
+
             migrationBuilder.DropTable(
                 name: "AspNetRoleClaims");
 
@@ -462,28 +360,19 @@ namespace MeuProjeto.Infrastructure.Persistence.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "Notifications");
-
-            migrationBuilder.DropTable(
                 name: "Products");
 
             migrationBuilder.DropTable(
                 name: "TimeOffs");
 
             migrationBuilder.DropTable(
+                name: "Pacientes");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
-
-            migrationBuilder.DropTable(
-                name: "Appointments");
-
-            migrationBuilder.DropTable(
-                name: "RecurringAppointments");
-
-            migrationBuilder.DropTable(
-                name: "Patients");
         }
     }
 }
